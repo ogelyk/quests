@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "title": "Досягнення",
+  "achievements": [
+    {
+      "id": "snail",
+      "title": "Слимак",
+      "description": "За годину до ватри сталактит встиг підрости. Ти помітила?",
+      "icon": "assets/achievements/snail.png",
+      "trigger": {
+        "event": "game:end",
+        "conditions": [
+          {
+            "field": "scene.id",
+            "operator": "in",
+            "value": [
+              "campfire",
+              "campfire-warn",
+              "campfire-scared"
+            ]
+          },
+          {
+            "field": "session.elapsedMs",
+            "operator": "gte",
+            "value": 3600000
+          }
+        ]
+      }
+    },
+    {
+      "id": "fastrunner",
+      "title": "Фастранер",
+      "description": "Знову біля ватри, і так швидко! Петрик ще шнурівки зав’язує.",
+      "icon": "assets/achievements/fastrunner.png",
+      "trigger": {
+        "event": "game:end",
+        "conditions": [
+          {
+            "field": "scene.id",
+            "operator": "in",
+            "value": [
+              "campfire",
+              "campfire-warn",
+              "campfire-scared"
+            ]
+          },
+          {
+            "field": "session.elapsedMs",
+            "operator": "lt",
+            "value": 90000
+          },
+          {
+            "field": "profile.gamesStarted",
+            "operator": "gt",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cheater",
+      "title": "Чітер",
+      "description": "Жодної подряпини, і так швидко? А хто це тобі підказував?",
+      "icon": "assets/achievements/cheater.png",
+      "trigger": {
+        "event": "game:end",
+        "conditions": [
+          {
+            "field": "scene.id",
+            "operator": "in",
+            "value": [
+              "campfire",
+              "campfire-warn",
+              "campfire-scared"
+            ]
+          },
+          {
+            "field": "session.elapsedMs",
+            "operator": "lt",
+            "value": 90000
+          },
+          {
+            "field": "profile.endings",
+            "key": "greed",
+            "operator": "eq",
+            "value": 0
+          },
+          {
+            "field": "profile.endings",
+            "key": "suffocation",
+            "operator": "eq",
+            "value": 0
+          },
+          {
+            "field": "profile.endings",
+            "key": "impact",
+            "operator": "eq",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "olympian",
+      "title": "Олімпієць",
+      "description": "Три кола! Мушля просить підмінити її на фініші.",
+      "icon": "assets/achievements/olympian.png",
+      "trigger": {
+        "event": "scene:enter",
+        "conditions": [
+          {
+            "field": "scene.id",
+            "operator": "eq",
+            "value": "again"
+          },
+          {
+            "field": "session.visits",
+            "key": "again",
+            "operator": "eq",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "caveman",
+      "title": "Печерна людина",
+      "description": "Ти обійшла всі підземні ходи й побачила всі підземні фінали. Петрик лишив тобі запасні ключі.",
+      "icon": "assets/achievements/caveman.png",
+      "trigger": {
+        "event": "scene:enter",
+        "conditions": [
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAll",
+            "value": [
+              "fall",
+              "fork",
+              "rubble",
+              "bag",
+              "crack",
+              "suffocation",
+              "dark-unlit",
+              "drip",
+              "drip-hungry",
+              "hall",
+              "ledge",
+              "loop",
+              "bunny",
+              "dumpling",
+              "somehow",
+              "greed",
+              "horns",
+              "bats",
+              "knees",
+              "pool",
+              "listen",
+              "run",
+              "stone",
+              "spiral",
+              "curve",
+              "circle",
+              "wall",
+              "tired",
+              "lunch",
+              "sprint",
+              "speed",
+              "impact",
+              "bait",
+              "shadow",
+              "crawl",
+              "end",
+              "click",
+              "echo",
+              "echo-secret",
+              "snag",
+              "breath",
+              "steps",
+              "slope",
+              "again",
+              "dead",
+              "peter",
+              "guide",
+              "back",
+              "deja",
+              "crystals",
+              "crystals-light",
+              "lake",
+              "lake-deep",
+              "paintings",
+              "paint-left",
+              "paint-up",
+              "paint-right",
+              "chatterbox",
+              "glowworms",
+              "peter-polite",
+              "peter-warn",
+              "peter-scared",
+              "shelf"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "sky",
+              "sky-repeat"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "shout-sky",
+              "shout-sky-second",
+              "shout-sky-last"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "root",
+              "root-repeat"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "shout-root",
+              "shout-root-second",
+              "shout-root-last"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "teeth",
+              "teeth-repeat"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "shout-teeth",
+              "shout-teeth-second",
+              "shout-teeth-last"
+            ]
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "dark",
+              "dark-repeat"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "title": "Курінь у зборі",
+      "description": "Усі біля ватри. Навіть ти. І знову вступаєш на пів куплета раніше!",
+      "icon": "assets/achievements/home.png",
+      "trigger": {
+        "event": "game:end",
+        "conditions": [
+          {
+            "field": "scene.id",
+            "operator": "in",
+            "value": [
+              "campfire",
+              "campfire-warn",
+              "campfire-scared"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "loose-end",
+      "title": "Вільний кінець",
+      "description": "Виховниця таки не перебільшувала. Завтра на сходинах в’яжемо вузли.",
+      "icon": "assets/achievements/loose-end.png",
+      "trigger": {
+        "event": "game:end",
+        "conditions": [
+          {
+            "field": "scene.id",
+            "operator": "eq",
+            "value": "greed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "look-up",
+      "title": "Вище носа",
+      "description": "Клаптик неба, кам’яні зуби й наплічник. Добре, що ти здогадалася тричі глянути вгору!",
+      "icon": "assets/achievements/look-up.png",
+      "trigger": {
+        "event": "scene:enter",
+        "conditions": [
+          {
+            "field": "session.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "sky",
+              "sky-repeat"
+            ]
+          },
+          {
+            "field": "session.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "teeth",
+              "teeth-repeat"
+            ]
+          },
+          {
+            "field": "session.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "root",
+              "root-repeat"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

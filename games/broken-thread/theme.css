@@ -1,0 +1,281 @@
+:root:has(#player) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  background: #e8c996 url("assets/woodland.png") repeat center top / 36rem;
+}
+
+/* The first cave rooms share the soil backdrop, including return visits. */
+:root:has(#player .quest:is(
+  [data-scene-id="dark-repeat"],
+  [data-scene-id="fork-repeat"],
+  [data-scene-id="sky-repeat"],
+  [data-scene-id="shout-sky-second"],
+  [data-scene-id="shout-sky-last"],
+  [data-scene-id="root-repeat"],
+  [data-scene-id="shout-root-second"],
+  [data-scene-id="shout-root-last"],
+  [data-scene-id="teeth-repeat"],
+  [data-scene-id="shout-teeth-second"],
+  [data-scene-id="shout-teeth-last"],
+  [data-scene-id="deja"],
+  [data-scene-id="shout-sky"],
+  [data-scene-id="shout-teeth"],
+  [data-scene-id="shout-root"],
+  [data-scene-id="fall"], [data-scene-id="fork"],
+  [data-scene-id="rubble"], [data-scene-id="root"], [data-scene-id="bag"],
+  [data-scene-id="sky"], [data-scene-id="crack"], [data-scene-id="teeth"],
+  [data-scene-id="dark-unlit"], [data-scene-id="dark"]
+)) {
+  --soil-visible: 1;
+}
+
+/* Keep the cavern below the darkness so it can fade back in at the reveal. */
+:root:has(#player .quest:is(
+  [data-scene-id="crystals"],
+  [data-scene-id="crystals-light"],
+  [data-scene-id="lake"],
+  [data-scene-id="lake-deep"],
+  [data-scene-id="paintings"],
+  [data-scene-id="paint-left"],
+  [data-scene-id="paint-up"],
+  [data-scene-id="paint-right"],
+  [data-scene-id="chatterbox"],
+  [data-scene-id="peter-polite"],
+  [data-scene-id="peter-warn"],
+  [data-scene-id="peter-scared"],
+  [data-scene-id="shelf"],
+  [data-scene-id="drip"], [data-scene-id="drip-hungry"], [data-scene-id="hall"],
+  [data-scene-id="echo"], [data-scene-id="echo-secret"], [data-scene-id="ledge"],
+  [data-scene-id="loop"], [data-scene-id="bunny"], [data-scene-id="dumpling"],
+  [data-scene-id="somehow"], [data-scene-id="snag"],
+  [data-scene-id="click"], [data-scene-id="peter"], [data-scene-id="guide"]
+)) {
+  --cavern-visible: 1;
+}
+
+:root:has(#player .quest:is(
+  [data-scene-id="glowworms"],
+  [data-scene-id="horns"], [data-scene-id="bats"], [data-scene-id="knees"],
+  [data-scene-id="breath"], [data-scene-id="pool"], [data-scene-id="listen"],
+  [data-scene-id="steps"], [data-scene-id="run"], [data-scene-id="stone"],
+  [data-scene-id="spiral"], [data-scene-id="curve"], [data-scene-id="circle"],
+  [data-scene-id="again"], [data-scene-id="slope"], [data-scene-id="wall"],
+  [data-scene-id="back"], [data-scene-id="tired"], [data-scene-id="lunch"],
+  [data-scene-id="sprint"], [data-scene-id="speed"], [data-scene-id="bait"],
+  [data-scene-id="crawl"], [data-scene-id="shadow"], [data-scene-id="dead"],
+  [data-scene-id="end"]
+)) {
+  --cavern-visible: 1;
+  --gloom-visible: 1;
+  --cave-panel: #131a22;
+}
+
+:root:has(#player)::after,
+body:has(#player)::before,
+body:has(#player)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+:root:has(#player)::after {
+  z-index: -4;
+  background: linear-gradient(#281c177d, #281c177d), url("assets/soil.png") center / 100% 100% no-repeat #281c17;
+  opacity: var(--soil-visible, var(--cavern-visible, 0));
+}
+
+body:has(#player)::before {
+  z-index: -3;
+  background: linear-gradient(#0b1c207a, #0b1c207a), url("assets/cavern.png") center / 100% 100% no-repeat #0b1c20;
+  opacity: var(--cavern-visible, 0);
+}
+
+body:has(#player)::after {
+  z-index: -2;
+  background: linear-gradient(#070b113d, #070b113d), url("assets/gloom.png") center / 100% 100% no-repeat #070b11;
+  opacity: var(--gloom-visible, 0);
+}
+
+:root:has(#player)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#888, #555) no-repeat center / 100% 100%,
+    #676767 url("assets/woodland.png") repeat center top / 36rem;
+  background-blend-mode: multiply, luminosity;
+  opacity: 0;
+}
+
+.game-nav a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  color: #233c32;
+  background: #fff3da;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px #57381130;
+}
+
+#player .quest {
+  box-shadow: 0 6px 24px #57381138,
+    0 0 0 1px rgb(255 218 145 / calc(.66 * var(--glow, 0))),
+    0 0 42px rgb(255 204 107 / calc(.35 * var(--glow, 0))),
+    0 0 112px 12px rgb(255 181 68 / calc(.19 * var(--glow, 0)));
+}
+
+@media (hover: hover) {
+  #player .quest:hover {
+    --glow: var(--cavern-visible, 0);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #player .quest {
+    --glow: var(--cavern-visible, 0);
+  }
+}
+
+.quest[data-scene-id] {
+  position: relative;
+  isolation: isolate;
+  background: var(--cave-panel, #1a2b30);
+  color: color-mix(in srgb, #f2ecdc calc(100% * var(--cavern-visible, 0)), var(--scene-text));
+  padding: var(--mobile-scene-padding, clamp(4rem, 11vw, 6rem) 8%);
+}
+
+.quest[data-scene-id]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fff3da url("assets/leaves.png") center / 100% 100% no-repeat;
+  opacity: calc(1 - var(--cavern-visible, var(--soil-visible, 0)));
+}
+
+.quest[data-scene-id]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(#f0e2c6ec, #f0e2c6ec), url("assets/soil.png") center / 100% 100%;
+  opacity: var(--soil-visible, 0);
+}
+
+.quest[data-scene-id] h1 {
+  text-shadow: 0 0 5px rgb(255 243 218 / calc(1 - var(--cavern-visible, 0)));
+}
+
+:root:has(#player .quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]))::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quest[data-scene-id] {
+    transition: box-shadow 450ms ease, background-color 1.4s ease-in-out, color 180ms ease 560ms;
+  }
+
+  .quest[data-scene-id] h1 {
+    transition: text-shadow 1.4s ease-in-out, filter 950ms ease-in-out;
+  }
+
+  :root:has(#player)::after,
+  body:has(#player)::before,
+  body:has(#player)::after,
+  .quest[data-scene-id]::after {
+    transition: opacity 1.4s ease-in-out;
+  }
+
+  :root:has(#player)::before {
+    transition: opacity 950ms ease-in-out;
+  }
+
+  .quest[data-scene-id]::before {
+    transition: opacity 1.4s ease-in-out, filter 950ms ease-in-out;
+  }
+
+  .quest[data-scene-id] > :is(.scene-image, .scene-description) {
+    transition: filter 950ms ease-in-out;
+  }
+}
+
+.quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]) {
+  &::before,
+  & > :is(h1, .scene-image, .scene-description) {
+    filter: grayscale(1) brightness(0.9);
+  }
+}
+
+.quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]) h1::before {
+  content: "Кінець гри";
+  display: block;
+  margin-bottom: 0.6rem;
+  font: 700 0.85rem/1.4 var(--body-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.achievement-preload,
+.quest[data-scene-id="@achievements"] .achievements {
+  background: url("assets/achievements/sleeve.png") center / cover;
+}
+
+.quest[data-scene-id="@achievements"] {
+  .achievements-progress {
+    text-align: center;
+    margin: 0 auto .6rem;
+  }
+
+  .achievements {
+    display: block;
+    position: relative;
+    width: min(100%, 36rem);
+    aspect-ratio: 1;
+    margin: auto;
+    border-radius: 1rem;
+    container-type: inline-size;
+  }
+
+  .achievement {
+    position: absolute;
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: drop-shadow(0 2px 2px #351708aa);
+    top: 18%;
+    left: 28%;
+  }
+  .achievement:nth-child(2) { left: 50%; }
+  .achievement:nth-child(n+3) { top: 41%; left: 17%; }
+  .achievement:nth-child(n+6) { top: 64%; }
+  .achievement:is(:nth-child(4), :nth-child(7)) { left: 39%; }
+  .achievement:is(:nth-child(5), :nth-child(8)) { left: 61%; }
+
+  .achievement :is(.achievement-icon, .achievement-locked) {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .achievement-locked {
+    background: #48200ea6;
+    border: 2px dashed #e6af70;
+    color: #ffe4ad;
+    font: bold 8cqi/1 Georgia, serif;
+  }
+  .achievement-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  button.achievement:is(:hover, :focus-visible) {
+    outline: 2px solid #ffdb70;
+    outline-offset: 1px;
+  }
+  .achievement-detail .achievement-icon { width: min(60%, 12rem); }
+}
