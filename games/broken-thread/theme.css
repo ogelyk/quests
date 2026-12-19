@@ -204,7 +204,7 @@ body:has(#player)::after {
 }
 
 #player .scene-description {
-  padding: 5px 0 5px 0;
+  padding: 0px 5px 0px 5px;
   margin: .75rem 0;
   line-height: 1.45;
 }

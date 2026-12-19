@@ -22,7 +22,7 @@
           {
             "field": "session.elapsedMs",
             "operator": "gte",
-            "value": 3600000
+            "value": 1800000
           }
         ]
       }
@@ -125,7 +125,7 @@
     {
       "id": "caveman",
       "title": "Печерна людина",
-      "description": "Ти обійшла всі підземні ходи й побачила всі підземні фінали. Петрик лишив тобі запасні ключі.",
+      "description": "Ти знаєш тут кожен камінь. З деякими навіть познайомилася особисто. Петрик залишив тобі запасні ключі.",
       "icon": "assets/achievements/caveman.png",
       "trigger": {
         "event": "scene:enter",
@@ -134,69 +134,20 @@
             "field": "profile.visitedScenes",
             "operator": "containsAll",
             "value": [
-              "fall",
-              "fork",
-              "rubble",
               "bag",
-              "crack",
-              "suffocation",
-              "dark-unlit",
-              "drip",
-              "drip-hungry",
-              "hall",
-              "ledge",
-              "loop",
-              "bunny",
-              "dumpling",
-              "somehow",
-              "greed",
-              "horns",
-              "bats",
-              "knees",
-              "pool",
-              "listen",
-              "run",
-              "stone",
-              "spiral",
-              "curve",
-              "circle",
-              "wall",
-              "tired",
-              "lunch",
-              "sprint",
-              "speed",
-              "impact",
-              "bait",
-              "shadow",
-              "crawl",
-              "end",
-              "click",
-              "echo",
-              "echo-secret",
-              "snag",
-              "breath",
-              "steps",
-              "slope",
-              "again",
-              "dead",
-              "peter",
-              "guide",
-              "back",
-              "deja",
-              "crystals",
               "crystals-light",
-              "lake",
               "lake-deep",
-              "paintings",
               "paint-left",
               "paint-up",
               "paint-right",
+              "echo-secret",
               "chatterbox",
               "glowworms",
-              "peter-polite",
-              "peter-warn",
-              "peter-scared",
-              "shelf"
+              "peter",
+              "glade",
+              "suffocation",
+              "greed",
+              "impact"
             ]
           },
           {
@@ -211,51 +162,8 @@
             "field": "profile.visitedScenes",
             "operator": "containsAny",
             "value": [
-              "shout-sky",
-              "shout-sky-second",
-              "shout-sky-last"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
-              "root",
-              "root-repeat"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
-              "shout-root",
-              "shout-root-second",
-              "shout-root-last"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
               "teeth",
               "teeth-repeat"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
-              "shout-teeth",
-              "shout-teeth-second",
-              "shout-teeth-last"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
-              "dark",
-              "dark-repeat"
             ]
           }
         ]
