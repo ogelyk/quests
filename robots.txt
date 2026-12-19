@@ -1,0 +1,6 @@
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Bytespider
+User-agent: CCBot
+Disallow: /
