@@ -53,6 +53,15 @@
             "field": "profile.gamesStarted",
             "operator": "gt",
             "value": 1
+          },
+          {
+            "field": "profile.visitedScenes",
+            "operator": "containsAny",
+            "value": [
+              "suffocation",
+              "greed",
+              "impact"
+            ]
           }
         ]
       }
