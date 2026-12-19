@@ -2,7 +2,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   position: relative;
-  background: #e8c996 url("assets/woodland.png") repeat center top / 36rem;
+  background: #e8c996 url("assets/woodland.jpg") repeat center top / 36rem;
 }
 
 /* The first cave rooms share the soil backdrop, including return visits. */
@@ -82,19 +82,19 @@ body:has(#player)::after {
 
 :root:has(#player)::after {
   z-index: -4;
-  background: linear-gradient(#281c177d, #281c177d), url("assets/soil.png") center / 100% 100% no-repeat #281c17;
+  background: linear-gradient(#281c177d, #281c177d), url("assets/soil.jpg") center / 100% 100% no-repeat #281c17;
   opacity: var(--soil-visible, var(--cavern-visible, 0));
 }
 
 body:has(#player)::before {
   z-index: -3;
-  background: linear-gradient(#0b1c207a, #0b1c207a), url("assets/cavern.png") center / 100% 100% no-repeat #0b1c20;
+  background: linear-gradient(#0b1c207a, #0b1c207a), url("assets/cavern.jpg") center / 100% 100% no-repeat #0b1c20;
   opacity: var(--cavern-visible, 0);
 }
 
 body:has(#player)::after {
   z-index: -2;
-  background: linear-gradient(#070b113d, #070b113d), url("assets/gloom.png") center / 100% 100% no-repeat #070b11;
+  background: linear-gradient(#070b113d, #070b113d), url("assets/gloom.jpg") center / 100% 100% no-repeat #070b11;
   opacity: var(--gloom-visible, 0);
 }
 
@@ -105,18 +105,46 @@ body:has(#player)::after {
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(#888, #555) no-repeat center / 100% 100%,
-    #676767 url("assets/woodland.png") repeat center top / 36rem;
+    #676767 url("assets/woodland.jpg") repeat center top / 36rem;
   background-blend-mode: multiply, luminosity;
   opacity: 0;
 }
 
-.game-nav a {
-  display: inline-block;
-  padding: 0.4rem 0.9rem;
-  color: #233c32;
-  background: #fff3da;
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 6px #57381130;
+.page.game-page {
+  padding-block: max(.25rem, env(safe-area-inset-top)) .75rem;
+}
+
+.game-page .game-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .35rem;
+  border-radius: .6rem;
+  background: color-mix(in srgb, var(--cave-panel, #1a2b30) calc(100% * var(--cavern-visible, 0)), #fff3da);
+  color: color-mix(in srgb, #f2ecdc calc(100% * var(--cavern-visible, 0)), #233c32);
+}
+
+.game-page .game-nav :is(a, .reward-sound) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 36px;
+  padding: 0 .75rem;
+  color: inherit;
+  font-size: .875rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: inherit;
+}
+
+.game-nav :is(a, .reward-sound):hover {
+  background: rgb(128 128 128 / 16%);
+}
+
+@media (pointer: coarse) {
+  .game-page .game-nav :is(a, .reward-sound) {
+    min-height: 44px;
+  }
 }
 
 #player .quest {
@@ -143,7 +171,7 @@ body:has(#player)::after {
   isolation: isolate;
   background: var(--cave-panel, #1a2b30);
   color: color-mix(in srgb, #f2ecdc calc(100% * var(--cavern-visible, 0)), var(--scene-text));
-  padding: var(--mobile-scene-padding, clamp(4rem, 11vw, 6rem) 8%);
+  padding: var(--mobile-scene-padding, 1.25rem 8% 1.5rem);
 }
 
 .quest[data-scene-id]::before {
@@ -152,7 +180,7 @@ body:has(#player)::after {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: #fff3da url("assets/leaves.png") center / 100% 100% no-repeat;
+  background: #fff3da url("assets/leaves.jpg") center / 100% 100% no-repeat;
   opacity: calc(1 - var(--cavern-visible, var(--soil-visible, 0)));
 }
 
@@ -163,12 +191,33 @@ body:has(#player)::after {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(#f0e2c6ec, #f0e2c6ec), url("assets/soil.png") center / 100% 100%;
+  background: linear-gradient(#f0e2c6ec, #f0e2c6ec), url("assets/soil.jpg") center / 100% 100%;
   opacity: var(--soil-visible, 0);
 }
 
 .quest[data-scene-id] h1 {
+  font-size: clamp(1.25rem, 4.8vw, 1.8rem);
+  margin-bottom: .6rem;
+  text-wrap: balance;
+  text-align: center;
   text-shadow: 0 0 5px rgb(255 243 218 / calc(1 - var(--cavern-visible, 0)));
+}
+
+#player .scene-description {
+  padding: 5px 0 5px 0;
+  margin: .75rem 0;
+  line-height: 1.45;
+}
+
+#player .actions {
+  margin-top: .75rem;
+  gap: .45rem;
+}
+
+#player .action {
+  padding-block: .55rem;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 :root:has(#player .quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]))::before {
@@ -176,6 +225,10 @@ body:has(#player)::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .game-page .game-nav {
+    transition: background-color .6s, color .6s, filter 950ms ease-in-out;
+  }
+
   .quest[data-scene-id] {
     transition: box-shadow 450ms ease, background-color 1.4s ease-in-out, color 180ms ease 560ms;
   }
@@ -204,11 +257,10 @@ body:has(#player)::after {
   }
 }
 
-.quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]) {
-  &::before,
-  & > :is(h1, .scene-image, .scene-description) {
-    filter: grayscale(1) brightness(0.9);
-  }
+.game-page:has(#player .quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"])) .game-nav,
+.quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"])::before,
+.quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]) > :is(h1, .scene-image, .scene-description) {
+  filter: grayscale(1) brightness(0.9);
 }
 
 .quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"]) h1::before {
@@ -222,7 +274,7 @@ body:has(#player)::after {
 
 .achievement-preload,
 .quest[data-scene-id="@achievements"] .achievements {
-  background: url("assets/achievements/sleeve.png") center / cover;
+  background: url("assets/achievements/sleeve.jpg") center / cover;
 }
 
 .quest[data-scene-id="@achievements"] {
