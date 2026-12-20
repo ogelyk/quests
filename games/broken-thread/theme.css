@@ -7,17 +7,6 @@
 
 /* The first cave rooms share the soil backdrop, including return visits. */
 :root:has(#player .quest:is(
-  [data-scene-id="dark-repeat"],
-  [data-scene-id="fork-repeat"],
-  [data-scene-id="sky-repeat"],
-  [data-scene-id="shout-sky-second"],
-  [data-scene-id="shout-sky-last"],
-  [data-scene-id="root-repeat"],
-  [data-scene-id="shout-root-second"],
-  [data-scene-id="shout-root-last"],
-  [data-scene-id="teeth-repeat"],
-  [data-scene-id="shout-teeth-second"],
-  [data-scene-id="shout-teeth-last"],
   [data-scene-id="deja"],
   [data-scene-id="shout-sky"],
   [data-scene-id="shout-teeth"],
@@ -45,10 +34,10 @@
   [data-scene-id="peter-warn"],
   [data-scene-id="peter-scared"],
   [data-scene-id="shelf"],
-  [data-scene-id="drip"], [data-scene-id="drip-hungry"], [data-scene-id="hall"],
+  [data-scene-id="drip"], [data-scene-id="hall"],
   [data-scene-id="echo"], [data-scene-id="echo-secret"], [data-scene-id="ledge"],
   [data-scene-id="loop"], [data-scene-id="bunny"], [data-scene-id="dumpling"],
-  [data-scene-id="somehow"], [data-scene-id="snag"],
+  [data-scene-id="snag"],
   [data-scene-id="click"], [data-scene-id="peter"], [data-scene-id="guide"]
 )) {
   --cavern-visible: 1;
@@ -254,6 +243,28 @@ body:has(#player)::after {
 
   .quest[data-scene-id] > :is(.scene-image, .scene-description) {
     transition: filter 950ms ease-in-out;
+  }
+
+  /* Delay only on entry. Keep the cave layers visible during the pause. */
+  :root:has(#player .quest:is([data-scene-id="suffocation"], [data-scene-id="greed"], [data-scene-id="impact"])) {
+    &::before, &::after, body::before, body::after,
+    .game-nav, .quest[data-scene-id], .quest[data-scene-id]::before,
+    .quest[data-scene-id]::after, .quest[data-scene-id] h1 {
+      transition-duration: 3s;
+      transition-delay: 2s;
+      transition-timing-function: ease-in-out;
+    }
+
+    /* A newly shown image has no previous style to transition from. */
+    .quest > :is(.scene-image, .scene-description) {
+      transition: none;
+      animation: ending-fade 3s ease-in-out 2s backwards;
+    }
+  }
+
+  @keyframes ending-fade {
+    from { filter: grayscale(0) brightness(1); }
+    to { filter: grayscale(1) brightness(.9); }
   }
 }
 

@@ -71,9 +71,9 @@ function createImpulseBuffer(ctx, { reverbSeconds, decayCurve, irCutoff }) {
 
 const roomsByScene = new Map();
 for (const [room, ids] of Object.entries({
-  hall: 'fork-repeat sky-repeat shout-sky-second shout-sky-last root-repeat shout-root-second shout-root-last deja shout-sky shout-teeth shout-root crystals-light paintings paint-left paint-up paint-right chatterbox fall fork rubble root bag sky hall echo echo-secret horns bats knees breath pool',
-  abyss: 'lake lake-deep ledge loop bunny dumpling somehow snag',
-  corridor: 'dark-repeat teeth-repeat shout-teeth-second shout-teeth-last crystals glowworms peter-polite peter-warn peter-scared shelf crack dark dark-unlit teeth drip drip-hungry listen steps run stone spiral curve circle again slope wall back tired lunch sprint speed bait crawl shadow dead end click peter guide',
+  hall: 'deja shout-sky shout-teeth shout-root crystals-light paintings paint-left paint-up paint-right chatterbox fall fork rubble root bag sky hall echo echo-secret horns bats knees breath pool',
+  abyss: 'lake lake-deep ledge loop bunny dumpling snag',
+  corridor: 'crystals glowworms peter-polite peter-warn peter-scared shelf crack dark dark-unlit teeth drip listen steps run stone spiral curve circle again slope wall back tired lunch sprint speed bait crawl shadow dead end click peter guide',
 })) {
   for (const id of ids.split(' ')) roomsByScene.set(id, ROOMS[room]);
 }

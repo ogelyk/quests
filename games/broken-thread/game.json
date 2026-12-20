@@ -15,14 +15,6 @@
     {
       "id": "food",
       "label": "Канапка з капусточкою й сиром"
-    },
-    {
-      "id": "called-once",
-      "label": "Перший поклик"
-    },
-    {
-      "id": "called-twice",
-      "label": "Другий поклик"
     }
   ],
   "flags": [
@@ -49,6 +41,14 @@
     {
       "id": "answer-scared",
       "label": "Ти мене до смерті налякав!"
+    },
+    {
+      "id": "called-once",
+      "label": "Перший поклик"
+    },
+    {
+      "id": "called-twice",
+      "label": "Другий поклик"
     }
   ],
   "scenes": [
@@ -186,20 +186,7 @@
         {
           "id": "root",
           "label": "Задерти голову",
-          "to": "root",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "root-repeat",
-          "label": "Задерти голову",
-          "to": "root-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "root"
         },
         {
           "id": "bag",
@@ -213,20 +200,7 @@
         {
           "id": "fork",
           "label": "Назад до трьох ходів",
-          "to": "fork",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Назад до трьох ходів",
-          "to": "fork-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "fork"
         }
       ]
     },
@@ -244,8 +218,8 @@
           "label": "Покликати на допомогу",
           "to": "shout-root",
           "effect": {
-            "kind": "addItem",
-            "id": "called-once"
+            "kind": "setFlag",
+            "id": "pack-found"
           }
         },
         {
@@ -284,6 +258,38 @@
         {
           "id": "take-rope",
           "label": "Почепити мотузку на пояс (Хоч навіщо вона мені, як я вузлів в’язати не вмію?)",
+          "labelVariants": [
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "greed",
+                "operator": "gte",
+                "value": 3
+              },
+              "label": "Взяти мотузку. Серйозно?!"
+            },
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "greed",
+                "operator": "gte",
+                "value": 2
+              },
+              "label": "Знову ця мотузка…"
+            },
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "greed",
+                "operator": "gte",
+                "value": 1
+              },
+              "label": "Взяти мотузку… Хм…"
+            }
+          ],
           "to": "bag",
           "condition": {
             "kind": "lacksItem",
@@ -310,20 +316,7 @@
         {
           "id": "fork",
           "label": "Повернутися до роздоріжжя",
-          "to": "fork",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Повернутися до роздоріжжя",
-          "to": "fork-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "fork"
         }
       ]
     },
@@ -339,43 +332,49 @@
         {
           "id": "sky",
           "label": "Подивитися вгору",
-          "to": "sky",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "sky-repeat",
-          "label": "Подивитися вгору",
-          "to": "sky-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "sky"
         },
         {
           "id": "suffocation",
+          "labelVariants": [
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "suffocation",
+                "operator": "gte",
+                "value": 3
+              },
+              "label": "Ну точно ж пролізу! Правда?.."
+            },
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "suffocation",
+                "operator": "gte",
+                "value": 2
+              },
+              "label": "Лізти? Уже бракує повітря"
+            },
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "suffocation",
+                "operator": "gte",
+                "value": 1
+              },
+              "label": "Пролізти… Аж дух перехопило"
+            }
+          ],
           "label": "Видихнути й силоміць протиснутись",
           "to": "suffocation"
         },
         {
           "id": "fork",
           "label": "Обережно відступити",
-          "to": "fork",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Обережно відступити",
-          "to": "fork-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "fork"
         }
       ]
     },
@@ -391,29 +390,12 @@
         {
           "id": "shout",
           "label": "Покликати на допомогу",
-          "to": "shout-sky",
-          "effect": {
-            "kind": "addItem",
-            "id": "called-once"
-          }
+          "to": "shout-sky"
         },
         {
           "id": "fork",
           "label": "Спустити очі й повернутися до трьох ходів",
-          "to": "fork",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Спустити очі й повернутися до трьох ходів",
-          "to": "fork-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "fork"
         }
       ]
     },
@@ -425,6 +407,38 @@
         "path": "assets/suffocation.jpg",
         "alt": ""
       },
+      "variants": [
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "suffocation",
+            "operator": "gte",
+            "value": 4
+          },
+          "description": "Ще пів кроку — і камінь стискає ребра. Навіть на крик не вистачає повітря.\n\n«Там же було ще два ходи…»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "suffocation",
+            "operator": "gte",
+            "value": 3
+          },
+          "description": "Камінь тисне на груди. Ти пробуєш вдихнути. Марно.\n\n«Тепле повітря ж і крізь замкову шпарину проходить. А я…»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "suffocation",
+            "operator": "gte",
+            "value": 2
+          },
+          "description": "Ти застрягла. Ні вперед, ні назад. Щілина знову стискає ребра.\n\n«Дивно. А з того боку я здавалася собі тоншою…»"
+        }
+      ],
       "actions": []
     },
     {
@@ -444,20 +458,7 @@
         {
           "id": "drip",
           "label": "Увімкнути ліхтарик і йти далі",
-          "to": "drip",
-          "condition": {
-            "kind": "hasItem",
-            "id": "food"
-          }
-        },
-        {
-          "id": "drip-hungry",
-          "label": "Увімкнути ліхтарик і йти далі",
-          "to": "drip-hungry",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "food"
-          }
+          "to": "drip"
         },
         {
           "id": "fork",
@@ -478,38 +479,12 @@
         {
           "id": "teeth",
           "label": "Підвести очі",
-          "to": "teeth",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "teeth-repeat",
-          "label": "Підвести очі",
-          "to": "teeth-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "teeth"
         },
         {
           "id": "fork",
           "label": "Назад до роздоріжжя",
-          "to": "fork",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Назад до роздоріжжя",
-          "to": "fork-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
+          "to": "fork"
         }
       ]
     },
@@ -525,11 +500,7 @@
         {
           "id": "shout",
           "label": "Покликати на допомогу",
-          "to": "shout-teeth",
-          "effect": {
-            "kind": "addItem",
-            "id": "called-once"
-          }
+          "to": "shout-teeth"
         },
         {
           "id": "dark",
@@ -563,23 +534,30 @@
         {
           "id": "hall",
           "label": "З’їхати вниз, притиснувши канапку ліктем",
-          "to": "hall"
-        }
-      ]
-    },
-    {
-      "id": "drip-hungry",
-      "title": "Мокра гірка",
-      "description": "Промінь вихоплює з пітьми гладенький спуск. Вода крапає за комір. Унизу так слизько, що назад уже не видертись.\n\nПопід стіною дзюркоче струмочок. У відповідь так голосно бурчить у животі, що ти аж здригаєшся. Ох, і чого ж ти не взяла мамину канапку? Зараз би хоч краєчок відкусити…",
-      "illustration": {
-        "path": "assets/drip.jpg",
-        "alt": ""
-      },
-      "actions": [
+          "to": "hall",
+          "condition": {
+            "kind": "hasItem",
+            "id": "food"
+          }
+        },
         {
           "id": "bag",
           "label": "Повернутися по канапку до завалу",
-          "to": "bag"
+          "to": "bag",
+          "condition": {
+            "kind": "lacksItem",
+            "id": "food"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "kind": "lacksItem",
+            "id": "food"
+          },
+          "title": "Мокра гірка",
+          "description": "Промінь вихоплює з пітьми гладенький спуск. Вода крапає за комір. Унизу так слизько, що назад уже не видертись.\n\nПопід стіною дзюркоче струмочок. У відповідь так голосно бурчить у животі, що ти аж здригаєшся. Ох, і чого ж ти не взяла мамину канапку? Зараз би хоч краєчок відкусити…"
         }
       ]
     },
@@ -717,6 +695,38 @@
         "path": "assets/greed.jpg",
         "alt": "Дівчина падає в прірву. Її простягнута рука вже не дістає до краю стежки."
       },
+      "variants": [
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "greed",
+            "operator": "gte",
+            "value": 4
+          },
+          "description": "Вогник ліхтарика падає поруч із тобою.\n\n«Наступного разу мотузка залишається в наплічнику. Якщо буде наступний раз…»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "greed",
+            "operator": "gte",
+            "value": 3
+          },
+          "description": "Стежка стрімко віддаляється. У голові нарешті з’являється слушна думка.\n\n«А може, річ узагалі не у вузлах?»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "greed",
+            "operator": "gte",
+            "value": 2
+          },
+          "description": "Ти хапаєш повітря там, де щойно був край стежки. Летиш. Знову. Цього разу навіть краєвид знайомий."
+        }
+      ],
       "actions": []
     },
     {
@@ -896,6 +906,48 @@
         "path": "assets/circle.jpg",
         "alt": ""
       },
+      "variants": [
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "circle",
+            "operator": "gte",
+            "value": 5
+          },
+          "description": "Білий завиток. Той самий. Ти вже навіть не дивуєшся."
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "circle",
+            "operator": "gte",
+            "value": 4
+          },
+          "description": "Ти ще з-за повороту впізнаєш білий завиток на стіні."
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "circle",
+            "operator": "gte",
+            "value": 3
+          },
+          "description": "Знову мушля. Ви так часто бачитеся, що вже якось нечемно не познайомитись."
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "circle",
+            "operator": "gte",
+            "value": 2
+          },
+          "description": "Попереду біліє мушля. Ти впізнаєш кожен вигин спіралі. Ні, ніякої сестри в неї немає."
+        }
+      ],
       "actions": [
         {
           "id": "again",
@@ -964,6 +1016,38 @@
       "actions": [
         {
           "id": "sprint",
+          "labelVariants": [
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "impact",
+                "operator": "gte",
+                "value": 3
+              },
+              "label": "З’їсти? А може, поділитися?"
+            },
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "impact",
+                "operator": "gte",
+                "value": 2
+              },
+              "label": "З’їсти… Аж голова болить"
+            },
+            {
+              "when": {
+                "kind": "stat",
+                "field": "profile.endings",
+                "key": "impact",
+                "operator": "gte",
+                "value": 1
+              },
+              "label": "З’їсти… Аж чоло засвербіло"
+            }
+          ],
           "label": "З’їсти канапку й набратися сил",
           "to": "sprint"
         },
@@ -1019,6 +1103,38 @@
         "path": "assets/impact.jpg",
         "alt": "З рівня підлоги видно підошви черевиків. Дівчина лежить долілиць, поруч ліхтарик світить на стіну."
       },
+      "variants": [
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "impact",
+            "operator": "gte",
+            "value": 4
+          },
+          "description": "Перед очима спалахує сотня зірочок. Знову той самий сталактит.\n\n«А якби я кинула канапку в той хід… Він би побіг за нею?»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "impact",
+            "operator": "gte",
+            "value": 3
+          },
+          "description": "Остання крихта ще на губі, коли ти з розгону вдаряєшся чолом об сталактит. Світло гасне.\n\n«Мама завжди казала, що треба ділитися…»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "profile.endings",
+            "key": "impact",
+            "operator": "gte",
+            "value": 2
+          },
+          "description": "Із темряви виринає сталактит. Знайомий сталактит. Дуже знайомий.\n\nУдар. Ліхтарик котиться по камінню. В очах темніє."
+        }
+      ],
       "actions": []
     },
     {
@@ -1255,6 +1371,48 @@
         "path": "assets/again.jpg",
         "alt": ""
       },
+      "variants": [
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "again",
+            "operator": "gte",
+            "value": 5
+          },
+          "description": "«Галино, ну скажи хоч ти, куди йти?!»\n\nГалина вперто мовчить."
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "again",
+            "operator": "gte",
+            "value": 4
+          },
+          "description": "«Привіт, Галино».\n\nЗа спиною хтось хрипить. «Я взагалі-то з мушлею розмовляю!»"
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "again",
+            "operator": "gte",
+            "value": 3
+          },
+          "description": "«Може, вже дати їй ім’я?» Ти схиляєш голову набік. «Схожа на Галину»."
+        },
+        {
+          "when": {
+            "kind": "stat",
+            "field": "session.visits",
+            "key": "again",
+            "operator": "gte",
+            "value": 2
+          },
+          "description": "Ти торкаєшся завитка. «Так. Це точно вона. А я, виходить, бігаю по колу»."
+        }
+      ],
       "actions": [
         {
           "id": "slope",
@@ -1379,29 +1537,7 @@
         {
           "id": "tell",
           "label": "Розповісти дівчатам про Роганя біля ватри",
-          "to": "campfire",
-          "condition": {
-            "kind": "flagSet",
-            "id": "answer-polite"
-          }
-        },
-        {
-          "id": "tell-warn",
-          "label": "Розповісти дівчатам про Роганя біля ватри",
-          "to": "campfire-warn",
-          "condition": {
-            "kind": "flagSet",
-            "id": "answer-warn"
-          }
-        },
-        {
-          "id": "tell-scared",
-          "label": "Розповісти дівчатам про Роганя біля ватри",
-          "to": "campfire-scared",
-          "condition": {
-            "kind": "flagSet",
-            "id": "answer-scared"
-          }
+          "to": "campfire"
         }
       ]
     },
@@ -1413,7 +1549,25 @@
         "path": "assets/campfire.jpg",
         "alt": "Пластунки регочуть біля ватри. Чай хлюпає через край горнятка."
       },
-      "actions": []
+      "actions": [],
+      "variants": [
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "answer-warn"
+          },
+          "title": "Біля ватри",
+          "description": "Біля ватри ти розповідаєш, хто в кого ховався.\n\n— А заєць що? — питає Оленка.\n— Злякався Роганя ще дужче за мене.\n— Стривай. То вухастий злякався Роганя?\n— Ага. Я ще й руками показала, які в Роганя зуби, роги… Стривай-но!\n\nПершою пирскаєш ти, і за мить регоче весь курінь. Оленка заводить пісню про комара. Цього разу ти навмисне вступаєш на пів куплета раніше. Разом із нею. «Як добре бути пластункою. І як добре, що ми знову разом»."
+        },
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "answer-scared"
+          },
+          "title": "Біля ватри",
+          "description": "Біля ватри ти розповідаєш про пригоду й про Петрика, на якого крикнула.\n\n— Ти накричала на хворого зайця? — питає Оленка.\n— Він хрипів і лякав мене! А ще вухами лоскотав!\n— Бо нежить. Треба було дати йому чаю.\n\nПершою пирскаєш ти, і за мить регоче весь курінь. Оленка заводить пісню про комара. Цього разу ти навмисне вступаєш на пів куплета раніше. Разом із нею. «Як добре бути пластункою. І як добре, що ми знову разом»."
+        }
+      ]
     },
     {
       "id": "tempt",
@@ -1459,7 +1613,49 @@
         {
           "id": "fork",
           "label": "Повернутися до трьох ходів",
-          "to": "fork-repeat"
+          "to": "fork",
+          "condition": {
+            "kind": "not",
+            "condition": {
+              "kind": "flagSet",
+              "id": "called-once"
+            }
+          },
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-once"
+          }
+        },
+        {
+          "id": "fork-again",
+          "label": "Повернутися до трьох ходів",
+          "to": "fork",
+          "condition": {
+            "kind": "flagSet",
+            "id": "called-once"
+          },
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-twice"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "called-twice"
+          },
+          "title": "Агов…",
+          "description": "— Агов…\n\nТи вже й сама ледве себе чуєш. Опускаєш руки й одразу відвертаєшся. Цього разу не чекаєш."
+        },
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "called-once"
+          },
+          "title": "Ще раз",
+          "description": "— Аго-ов! Хто-небудь!\n\nОдин. Два. Три…\n\nЗдається, хтось озвався. Ти затамовуєш подих. Кап. Кап. То вода."
         }
       ]
     },
@@ -1475,10 +1671,48 @@
         {
           "id": "dark",
           "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-repeat",
+          "to": "dark",
           "condition": {
-            "kind": "hasItem",
-            "id": "lamp"
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "hasItem",
+                "id": "lamp"
+              },
+              {
+                "kind": "not",
+                "condition": {
+                  "kind": "flagSet",
+                  "id": "called-once"
+                }
+              }
+            ]
+          },
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-once"
+          }
+        },
+        {
+          "id": "dark-again",
+          "label": "Пригнутись і повернутися до входу в хід",
+          "to": "dark",
+          "condition": {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "hasItem",
+                "id": "lamp"
+              },
+              {
+                "kind": "flagSet",
+                "id": "called-once"
+              }
+            ]
+          },
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-twice"
           }
         },
         {
@@ -1486,9 +1720,65 @@
           "label": "Пригнутись і повернутися до входу в хід",
           "to": "dark-unlit",
           "condition": {
-            "kind": "lacksItem",
-            "id": "lamp"
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "lacksItem",
+                "id": "lamp"
+              },
+              {
+                "kind": "not",
+                "condition": {
+                  "kind": "flagSet",
+                  "id": "called-once"
+                }
+              }
+            ]
+          },
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-once"
           }
+        },
+        {
+          "id": "dark-unlit-again",
+          "label": "Пригнутись і повернутися до входу в хід",
+          "to": "dark-unlit",
+          "condition": {
+            "kind": "all",
+            "conditions": [
+              {
+                "kind": "lacksItem",
+                "id": "lamp"
+              },
+              {
+                "kind": "flagSet",
+                "id": "called-once"
+              }
+            ]
+          },
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-twice"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "called-twice"
+          },
+          "title": "Агов…",
+          "description": "— Агов…\n\nТи вже й сама ледве себе чуєш. Опускаєш руки й одразу відвертаєшся. Цього разу не чекаєш."
+        },
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "called-once"
+          },
+          "title": "Ще раз",
+          "description": "— Аго-ов! Хто-небудь!\n\nОдин. Два. Три…\n\nЗдається, хтось озвався. Ти затамовуєш подих. Кап. Кап. То вода."
         }
       ]
     },
@@ -1507,8 +1797,46 @@
           "to": "bag",
           "effect": {
             "kind": "setFlag",
-            "id": "pack-found"
+            "id": "called-once"
+          },
+          "condition": {
+            "kind": "not",
+            "condition": {
+              "kind": "flagSet",
+              "id": "called-once"
+            }
           }
+        },
+        {
+          "id": "bag-again",
+          "label": "Розстебнути наплічник і пошукати речі",
+          "to": "bag",
+          "effect": {
+            "kind": "setFlag",
+            "id": "called-twice"
+          },
+          "condition": {
+            "kind": "flagSet",
+            "id": "called-once"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "called-twice"
+          },
+          "title": "Агов…",
+          "description": "— Агов…\n\nТи вже й сама ледве себе чуєш. Опускаєш руки й одразу відвертаєшся. Цього разу не чекаєш."
+        },
+        {
+          "when": {
+            "kind": "flagSet",
+            "id": "called-once"
+          },
+          "title": "Ще раз",
+          "description": "— Аго-ов! Хто-небудь!\n\nОдин. Два. Три…\n\nЗдається, хтось озвався. Ти затамовуєш подих. Кап. Кап. То вода."
         }
       ]
     },
@@ -1788,383 +2116,6 @@
           "id": "glade",
           "label": "Посвітити Петрикові й поповзти слідом",
           "to": "glade"
-        }
-      ]
-    },
-    {
-      "id": "campfire-warn",
-      "title": "Біля ватри",
-      "description": "Біля ватри ти розповідаєш, хто в кого ховався.\n\n— А заєць що? — питає Оленка.\n— Злякався Роганя ще дужче за мене.\n— Стривай. То вухастий злякався Роганя?\n— Ага. Я ще й руками показала, які в Роганя зуби, роги… Стривай-но!\n\nПершою пирскаєш ти, і за мить регоче весь курінь. Оленка заводить пісню про комара. Цього разу ти навмисне вступаєш на пів куплета раніше. Разом із нею. «Як добре бути пластункою. І як добре, що ми знову разом».",
-      "illustration": {
-        "path": "assets/campfire.jpg",
-        "alt": "Пластунки регочуть біля ватри. Чай хлюпає через край горнятка."
-      },
-      "actions": []
-    },
-    {
-      "id": "campfire-scared",
-      "title": "Біля ватри",
-      "description": "Біля ватри ти розповідаєш про пригоду й про Петрика, на якого крикнула.\n\n— Ти накричала на хворого зайця? — питає Оленка.\n— Він хрипів і лякав мене! А ще вухами лоскотав!\n— Бо нежить. Треба було дати йому чаю.\n\nПершою пирскаєш ти, і за мить регоче весь курінь. Оленка заводить пісню про комара. Цього разу ти навмисне вступаєш на пів куплета раніше. Разом із нею. «Як добре бути пластункою. І як добре, що ми знову разом».",
-      "illustration": {
-        "path": "assets/campfire.jpg",
-        "alt": "Пластунки регочуть біля ватри. Чай хлюпає через край горнятка."
-      },
-      "actions": []
-    },
-    {
-      "id": "fork-repeat",
-      "title": "Три ходи",
-      "description": "Коли очі звикають до сутінків, ти розрізняєш три однакові темні отвори. «Агов!» — гукаєш ти. Зліва, прямо перед тобою і справа водночас озиваються три тихенькі «гов».",
-      "illustration": {
-        "path": "assets/fork.jpg",
-        "alt": "Три однаково темні ходи в кам’яній стіні."
-      },
-      "actions": [
-        {
-          "id": "sky",
-          "label": "Подивитися вгору",
-          "to": "sky-repeat"
-        },
-        {
-          "id": "dark",
-          "label": "Звернути ліворуч",
-          "to": "dark-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "lamp"
-          }
-        },
-        {
-          "id": "dark-unlit",
-          "label": "Звернути ліворуч",
-          "to": "dark-unlit",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "lamp"
-          }
-        },
-        {
-          "id": "crack",
-          "label": "Піти прямо",
-          "to": "crack"
-        },
-        {
-          "id": "rubble",
-          "label": "Звернути праворуч",
-          "to": "rubble"
-        }
-      ]
-    },
-    {
-      "id": "sky-repeat",
-      "title": "Дірочка в небі",
-      "description": "Он звідки ти впала. Так високо, що листя шарудить ледь чутно. Між двома коренями на мить вирізняється мурашка. Чи, може, то птах.",
-      "illustration": {
-        "path": "assets/sky.jpg",
-        "alt": ""
-      },
-      "actions": [
-        {
-          "id": "shout",
-          "label": "Покликати на допомогу",
-          "to": "shout-sky-second",
-          "effect": {
-            "kind": "addItem",
-            "id": "called-twice"
-          },
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-twice"
-          }
-        },
-        {
-          "id": "shout-last",
-          "label": "Покликати на допомогу",
-          "to": "shout-sky-last",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-twice"
-          }
-        },
-        {
-          "id": "fork",
-          "label": "Спустити очі й повернутися до трьох ходів",
-          "to": "fork",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-once"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Спустити очі й повернутися до трьох ходів",
-          "to": "fork-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-once"
-          }
-        }
-      ]
-    },
-    {
-      "id": "shout-sky-second",
-      "title": "Ще раз",
-      "description": "— Аго-ов! Хто-небудь!\n\nОдин. Два. Три…\n\nЗдається, хтось озвався. Ти затамовуєш подих. Кап. Кап. То вода.",
-      "illustration": {
-        "path": "assets/shout.jpg",
-        "alt": "Дівчина прикладає долоні до рота й гукає вгору."
-      },
-      "actions": [
-        {
-          "id": "fork",
-          "label": "Повернутися до трьох ходів",
-          "to": "fork-repeat"
-        }
-      ]
-    },
-    {
-      "id": "shout-sky-last",
-      "title": "Агов…",
-      "description": "— Агов…\n\nТи вже й сама ледве себе чуєш. Опускаєш руки й одразу відвертаєшся. Цього разу не чекаєш.",
-      "illustration": {
-        "path": "assets/shout.jpg",
-        "alt": "Дівчина прикладає долоні до рота й гукає вгору."
-      },
-      "actions": [
-        {
-          "id": "fork",
-          "label": "Повернутися до трьох ходів",
-          "to": "fork-repeat"
-        }
-      ]
-    },
-    {
-      "id": "root-repeat",
-      "title": "На волосині",
-      "description": "Твій наплічник! Гострий корінь пробив лямку наскрізь. Зі шва стирчить куций червоний хвостик. Ти стаєш навшпиньки на верхньому камені й тягнеш за лямку. Марно. Зате до блискавки можна дотягтися.",
-      "illustration": {
-        "path": "assets/root.jpg",
-        "alt": "Вигляд згори. Лямка наплічника настромлена на корінь, знизу до неї тягнеться дівчина."
-      },
-      "actions": [
-        {
-          "id": "shout",
-          "label": "Покликати на допомогу",
-          "to": "shout-root-second",
-          "effect": {
-            "kind": "addItem",
-            "id": "called-twice"
-          },
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-twice"
-          }
-        },
-        {
-          "id": "shout-last",
-          "label": "Покликати на допомогу",
-          "to": "shout-root-last",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-twice"
-          }
-        },
-        {
-          "id": "bag",
-          "label": "Розстебнути наплічник і пошарити всередині",
-          "to": "bag",
-          "effect": {
-            "kind": "setFlag",
-            "id": "pack-found"
-          }
-        }
-      ]
-    },
-    {
-      "id": "shout-root-second",
-      "title": "Ще раз",
-      "description": "— Аго-ов! Хто-небудь!\n\nОдин. Два. Три…\n\nЗдається, хтось озвався. Ти затамовуєш подих. Кап. Кап. То вода.",
-      "illustration": {
-        "path": "assets/shout.jpg",
-        "alt": "Дівчина прикладає долоні до рота й гукає вгору."
-      },
-      "actions": [
-        {
-          "id": "bag",
-          "label": "Розстебнути наплічник і пошукати речі",
-          "to": "bag",
-          "effect": {
-            "kind": "setFlag",
-            "id": "pack-found"
-          }
-        }
-      ]
-    },
-    {
-      "id": "shout-root-last",
-      "title": "Агов…",
-      "description": "— Агов…\n\nТи вже й сама ледве себе чуєш. Опускаєш руки й одразу відвертаєшся. Цього разу не чекаєш.",
-      "illustration": {
-        "path": "assets/shout.jpg",
-        "alt": "Дівчина прикладає долоні до рота й гукає вгору."
-      },
-      "actions": [
-        {
-          "id": "bag",
-          "label": "Розстебнути наплічник і пошукати речі",
-          "to": "bag",
-          "effect": {
-            "kind": "setFlag",
-            "id": "pack-found"
-          }
-        }
-      ]
-    },
-    {
-      "id": "teeth-repeat",
-      "title": "Молочні зуби",
-      "description": "Над самим чолом біліють у сутінках від входу сталактити. Один кривенький, зовсім як твій молочний зуб, за який тато колись прив’язав нитку. Ти мимоволі проводиш язиком по зубах.",
-      "illustration": {
-        "path": "assets/teeth.jpg",
-        "alt": ""
-      },
-      "actions": [
-        {
-          "id": "shout",
-          "label": "Покликати на допомогу",
-          "to": "shout-teeth-second",
-          "effect": {
-            "kind": "addItem",
-            "id": "called-twice"
-          },
-          "condition": {
-            "kind": "lacksItem",
-            "id": "called-twice"
-          }
-        },
-        {
-          "id": "shout-last",
-          "label": "Покликати на допомогу",
-          "to": "shout-teeth-last",
-          "condition": {
-            "kind": "hasItem",
-            "id": "called-twice"
-          }
-        },
-        {
-          "id": "dark",
-          "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "lamp"
-          }
-        },
-        {
-          "id": "dark-unlit",
-          "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-unlit",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "lamp"
-          }
-        }
-      ]
-    },
-    {
-      "id": "shout-teeth-second",
-      "title": "Ще раз",
-      "description": "— Аго-ов! Хто-небудь!\n\nОдин. Два. Три…\n\nЗдається, хтось озвався. Ти затамовуєш подих. Кап. Кап. То вода.",
-      "illustration": {
-        "path": "assets/shout.jpg",
-        "alt": "Дівчина прикладає долоні до рота й гукає вгору."
-      },
-      "actions": [
-        {
-          "id": "dark",
-          "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "lamp"
-          }
-        },
-        {
-          "id": "dark-unlit",
-          "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-unlit",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "lamp"
-          }
-        }
-      ]
-    },
-    {
-      "id": "shout-teeth-last",
-      "title": "Агов…",
-      "description": "— Агов…\n\nТи вже й сама ледве себе чуєш. Опускаєш руки й одразу відвертаєшся. Цього разу не чекаєш.",
-      "illustration": {
-        "path": "assets/shout.jpg",
-        "alt": "Дівчина прикладає долоні до рота й гукає вгору."
-      },
-      "actions": [
-        {
-          "id": "dark",
-          "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-repeat",
-          "condition": {
-            "kind": "hasItem",
-            "id": "lamp"
-          }
-        },
-        {
-          "id": "dark-unlit",
-          "label": "Пригнутись і повернутися до входу в хід",
-          "to": "dark-unlit",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "lamp"
-          }
-        }
-      ]
-    },
-    {
-      "id": "dark-repeat",
-      "title": "Чорний хід",
-      "description": "Темрява тут стоїть рівною стіною. Ти простягаєш руку, і вона ковтає її до ліктя. З глибини тягне холодом. Кишеня з ліхтариком раптом здається найкращою на світі.",
-      "illustration": {
-        "path": "assets/dark.jpg",
-        "alt": ""
-      },
-      "actions": [
-        {
-          "id": "teeth-repeat",
-          "label": "Підвести очі",
-          "to": "teeth-repeat"
-        },
-        {
-          "id": "drip",
-          "label": "Увімкнути ліхтарик і йти далі",
-          "to": "drip",
-          "condition": {
-            "kind": "hasItem",
-            "id": "food"
-          }
-        },
-        {
-          "id": "drip-hungry",
-          "label": "Увімкнути ліхтарик і йти далі",
-          "to": "drip-hungry",
-          "condition": {
-            "kind": "lacksItem",
-            "id": "food"
-          }
-        },
-        {
-          "id": "fork-repeat",
-          "label": "Назад до ходів",
-          "to": "fork-repeat"
         }
       ]
     }

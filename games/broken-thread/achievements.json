@@ -12,12 +12,8 @@
         "conditions": [
           {
             "field": "scene.id",
-            "operator": "in",
-            "value": [
-              "campfire",
-              "campfire-warn",
-              "campfire-scared"
-            ]
+            "operator": "eq",
+            "value": "campfire"
           },
           {
             "field": "session.elapsedMs",
@@ -37,12 +33,8 @@
         "conditions": [
           {
             "field": "scene.id",
-            "operator": "in",
-            "value": [
-              "campfire",
-              "campfire-warn",
-              "campfire-scared"
-            ]
+            "operator": "eq",
+            "value": "campfire"
           },
           {
             "field": "session.elapsedMs",
@@ -76,12 +68,8 @@
         "conditions": [
           {
             "field": "scene.id",
-            "operator": "in",
-            "value": [
-              "campfire",
-              "campfire-warn",
-              "campfire-scared"
-            ]
+            "operator": "eq",
+            "value": "campfire"
           },
           {
             "field": "session.elapsedMs",
@@ -156,23 +144,9 @@
               "glade",
               "suffocation",
               "greed",
-              "impact"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
+              "impact",
               "sky",
-              "sky-repeat"
-            ]
-          },
-          {
-            "field": "profile.visitedScenes",
-            "operator": "containsAny",
-            "value": [
-              "teeth",
-              "teeth-repeat"
+              "teeth"
             ]
           }
         ]
@@ -188,12 +162,8 @@
         "conditions": [
           {
             "field": "scene.id",
-            "operator": "in",
-            "value": [
-              "campfire",
-              "campfire-warn",
-              "campfire-scared"
-            ]
+            "operator": "eq",
+            "value": "campfire"
           }
         ]
       }
@@ -224,26 +194,11 @@
         "conditions": [
           {
             "field": "session.visitedScenes",
-            "operator": "containsAny",
+            "operator": "containsAll",
             "value": [
               "sky",
-              "sky-repeat"
-            ]
-          },
-          {
-            "field": "session.visitedScenes",
-            "operator": "containsAny",
-            "value": [
               "teeth",
-              "teeth-repeat"
-            ]
-          },
-          {
-            "field": "session.visitedScenes",
-            "operator": "containsAny",
-            "value": [
-              "root",
-              "root-repeat"
+              "root"
             ]
           }
         ]
